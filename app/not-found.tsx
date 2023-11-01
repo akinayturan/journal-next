@@ -1,24 +1,20 @@
-import NavOne from "@/components/NavOne";
-
 import React from "react";
 import {PageHeader} from "@/layout/Breadcrumb";
+import NavOne from "@/components/NavOne";
 
-function NotFoundPage() {
+export default function NotFoundPage() {
     return <>
         <NavOne/>
         <PageHeader title={"404"}/>
-        <div className="container">
-            <div className="row center-align m-5">
-                <div className="col-md-12 m-5">
-                    <div className=" m-5">
-                        <div className="error-details">
-                            Üzgünüz, bir hata oluştu, istenen sayfa bulunamadı!
-                        </div>
-                    </div>
+        <div className='container my-5'>
+            <div className='row service-wrap my-5'>
+                <div className='col my-5'>
+                    <p className='my-5'>
+                        Üzgünüz, bir hata oluştu, istenen sayfa bulunamadı!
+                    </p>
                 </div>
             </div>
         </div>
     </>
 }
 
-export default NotFoundPage

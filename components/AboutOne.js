@@ -1,40 +1,30 @@
-import React, {Component} from 'react';
+import React from 'react';
 import circle from '../assets/images/circle-stripe.png';
 import Image from "next/image";
+import { getSiteConfig } from '@/config/site-config';
 
-class AboutOne extends Component {
-    constructor(){
-        super()
-        this.state = {
-            startCounter: false
-        }
-    }
+function AboutOne() {
+    const site = getSiteConfig();
 
-    onVisibilityChange = isVisible => {
-        if (isVisible) {
-            this.setState({startCounter: true});
-        }
-    }
-
-    render() {
-        return (
-            <section className="about-one ">
-                <Image src={circle} className="about-one__circle" alt="" />
-                    <div className="container text-center">
-                        <div className="block-title text-center">
-                            <h2 className="block-title__title">Ulusal Çevre Bilimleri Araştırma Dergisi </h2>
-                        </div>
-
-                        <p className="about-one__text">UCBAD (Ulusal Çevre Bilimleri Araştırma Dergisi), su kirliliği, atık su kirliliği, hava kirliliği, katı atık yönetimi, biyoteknoloji, toprak kirliliği, yüzey ve yer altı suları, yenilenebilir enerji, enerji yönetimi, mikrobiyoloji, sürdürülebilirlik, atık geri kazanım ve dönüşüm, bulanık mantık ve yapay sinir ağları gibi birçok alanda çevre araştırmacıları için önde gelen bir dergidir.
-
-                            <br />
-                            Dergi yüksek kaliteli makaleler için uygundur. Özellikle orijinal araştırmalar, üst seviye derleme makaleler ve kaliteli teknik notları yayınlamaktan memnuniyet duyarız.
-                        </p>
-                        <a href="https://dergipark.org.tr/tr/journal/2662/submission/step/manuscript/new" className="thm-btn about-one__btn">Makale Gönder</a>
+    return (
+        <section className="about-one ">
+            <Image src={circle} className="about-one__circle" alt="" />
+                <div className="container text-center">
+                    <div className="block-title text-center">
+                        <a target="_blank" rel="noreferrer" className="block-title__title" href={site.home.titleUrl}>
+                            <h2 className="block-title__title">{site.displayName}</h2>
+                        </a>
                     </div>
-            </section>
-        );
-    }
+
+                    <p className="about-one__text">
+                        {site.home.introText[0]}
+                        <br />
+                        {site.home.introText[1]}
+                    </p>
+                    <a href={site.home.cta.href} target="_blank" rel="noreferrer" className="thm-btn about-one__btn">{site.home.cta.label}</a>
+                </div>
+        </section>
+    );
 }
 
 export default AboutOne;

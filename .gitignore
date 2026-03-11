@@ -28,6 +28,7 @@ yarn.lock
 bun.lockb
 
 # local env files
+.env
 .env*.local
 
 # vercel

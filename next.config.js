@@ -1,9 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    env: {
-        ENDPOINT: 'https://api.iseser.com',
-        DOMAIN: 'https://ucbad.com'
-    },
     trailingSlash: true,
     typescript: {
         ignoreBuildErrors: true,
@@ -11,4 +7,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-

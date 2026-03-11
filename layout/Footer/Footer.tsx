@@ -1,8 +1,11 @@
 "use client";
 
 import React from 'react';
+import Link from "next/link";
+import { getSiteConfig } from "@/config/site-config";
 
 export default function Footer() {
+    const site = getSiteConfig();
 
     const scrollTop = () => {
         window.scrollTo(0, 0);
@@ -18,21 +21,16 @@ export default function Footer() {
                             <div className="col-xl-4 col-lg-6 col-sm-12">
                                 <div className="footer-widget footer-widget__contact">
                                     <ul className="list-unstyled footer-widget__course-list">
+                                        {site.footer.stats.map((item) => (
+                                            <li key={item.label}>
+                                                <h2>{item.label}</h2>
+                                                <p>{item.value}</p>
+                                            </li>
+                                        ))}
                                         <li>
-                                            <h2>Başlangıç</h2>
-                                            <p>2018</p>
-                                        </li>
-                                        <li>
-                                            <h2>Yayın Aralığı</h2>
-                                            <p>yılda 2 sayı</p>
-                                        </li>
-                                        <li>
-                                            <h2>Anahtar başlığı</h2>
-                                            <p>Ulusal Çevre Bilimleri Araştırma Dergisi</p>
-                                        </li>
-                                        <li>
-
-                                            <a href="https://dergipark.org.tr/tr/pub/ucbad/writing-rules" className="thm-btn">Yazarlar İçin Rehber</a>
+                                            <a href={site.footer.primaryButton.href} target="_blank" rel="noreferrer" className="thm-btn">
+                                                {site.footer.primaryButton.label}
+                                            </a>
                                         </li>
                                     </ul>
                                 </div>
@@ -40,20 +38,16 @@ export default function Footer() {
                             <div className="col-xl-4 col-lg-6 col-sm-12">
                                 <div className="footer-widget footer-widget__contact">
                                     <ul className="list-unstyled footer-widget__course-list">
+                                        {site.footer.info.map((item) => (
+                                            <li key={item.label}>
+                                                <h2>{item.label}</h2>
+                                                <p>{item.value}</p>
+                                            </li>
+                                        ))}
                                         <li>
-                                            <h2>e-ISSN</h2>
-                                            <p>2636-7483</p>
-                                        </li>
-                                        <li>
-                                            <h2>Website</h2>
-                                            <p>https://dergipark.org.tr/tr/pub/ucbad</p>
-                                        </li>
-                                        <li>
-                                            <h2>Yayıncı</h2>
-                                            <p>Zeynep Cansu Ayturan</p>
-                                        </li>
-                                        <li>
-                                            <a href="https://dergipark.org.tr/tr/pub/ucbad/aim-and-scope" className="thm-btn">Etik İlkeler ve Yayın Politikası</a>
+                                            <a href={site.footer.secondaryButton.href} target="_blank" rel="noreferrer" className="thm-btn">
+                                                {site.footer.secondaryButton.label}
+                                            </a>
                                         </li>
                                     </ul>
 
@@ -62,12 +56,16 @@ export default function Footer() {
 
                             <div className="col-xl-4 col-lg-6 col-sm-12">
                                 <div className="footer-widget footer-widget__about">
-                                    <h2 className="footer-widget__title">Hakkında</h2>
-                                    <p className="footer-widget__text">Ulusal Çevre Bilimleri Araştırma Dergisi, 2018'den bu yana her üç ayda bir yayınlanan hakemli dergidir.
-                                    </p>
+                                    <h2 className="footer-widget__title">{site.footer.aboutTitle}</h2>
+                                    <p className="footer-widget__text">{site.footer.aboutText}</p>
                                     <div className="footer-widget__btn-block">
-                                        <a href="https://dergipark.org.tr/tr/pub/ucbad/archive" className="thm-btn">Ciltler</a>
-                                        <a href="/contact" className="thm-btn">İletişim</a>
+                                        {site.footer.actionButtons.map((item) => item.internal ? (
+                                            <Link key={item.label} href={item.href} className="thm-btn">{item.label}</Link>
+                                        ) : (
+                                            <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="thm-btn">
+                                                {item.label}
+                                            </a>
+                                        ))}
                                     </div>
                                 </div>
                             </div>
@@ -80,9 +78,11 @@ export default function Footer() {
                         <div className="site-footer__social">
                             <div onClick={scrollTop} className="scroll-to-target site-footer__scroll-top"><i
                                 className="fas fa-arrow-up"></i></div>
-                            <a target="_blank" href="https://www.facebook.com/ucbad"><i className="fab fa-facebook-square"></i></a>
-                            <a href="https://dergipark.org.tr/tr/pub/ucbad/indexes"><i className="fas fa-book"></i></a>
-                            <a href="https://dergipark.org.tr/tr/pub/ucbad/page/12797"><i className="fas fa-history"></i></a>
+                            {site.footer.socialLinks.map((item) => (
+                                <a key={item.href} target="_blank" rel="noreferrer" href={item.href} aria-label={item.label}>
+                                    <i className={item.icon}></i>
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -101,4 +101,3 @@ export default function Footer() {
         </div>
     );
 }
-

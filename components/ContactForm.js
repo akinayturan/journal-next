@@ -5,8 +5,11 @@ import {Alert, Button, Col, FormGroup, Input, Label, Row} from "reactstrap";
 import SimpleReactValidator from 'simple-react-validator';
 import api from "../api";
 import Validator from "@/components/Validator";
+import { getSiteConfig } from "@/config/site-config";
 
 const ContactForm = () => {
+    const site = getSiteConfig();
+    const formText = site.contactPage.form;
     const [data, setData] = useState({name: ""});
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -40,7 +43,7 @@ const ContactForm = () => {
 
             validator.hideMessages();
             setSuccess(true);
-            setData({name: ""});
+            setData({name: "", email: "", title: "", message: ""});
         } catch (e) {
             setError(e.message);
             setSuccess(false);
@@ -59,8 +62,8 @@ const ContactForm = () => {
                             <Row>
                                 <Col md="6">
                                     <FormGroup>
-                                        <Label>İsim Soyisim</Label>
-                                        <Validator validator={validator} name="Name" value={data.name} type="required">
+                                        <Label>{formText.fields.name}</Label>
+                                        <Validator validator={validator} name={formText.validatorNames.name} value={data.name} type="required">
                                             <Input
                                                 type="text"
                                                 disabled={!!loading}
@@ -72,8 +75,8 @@ const ContactForm = () => {
                                 </Col>
                                 <Col md="6">
                                     <FormGroup>
-                                        <Label>E-Mail</Label>
-                                        <Validator validator={validator} name="E-Mail " value={data.email} type="required|email">
+                                        <Label>{formText.fields.email}</Label>
+                                        <Validator validator={validator} name={formText.validatorNames.email} value={data.email} type="required|email">
                                             <Input
                                                 type="text"
                                                 disabled={!!loading}
@@ -85,8 +88,8 @@ const ContactForm = () => {
                                 </Col>
                             </Row>
                             <FormGroup>
-                                <Label>Konu</Label>
-                                <Validator validator={validator} name="Subject" value={data.title} type="required">
+                                <Label>{formText.fields.subject}</Label>
+                                <Validator validator={validator} name={formText.validatorNames.subject} value={data.title} type="required">
                                     <Input
                                         type="text"
                                         disabled={!!loading}
@@ -96,8 +99,8 @@ const ContactForm = () => {
                                 </Validator>
                             </FormGroup>
                             <FormGroup>
-                                <Label>İçerik</Label>
-                                <Validator validator={validator} name="Message to us" value={data.message} type="required">
+                                <Label>{formText.fields.message}</Label>
+                                <Validator validator={validator} name={formText.validatorNames.message} value={data.message} type="required">
                                     <Input
                                         type="textarea"
                                         disabled={!!loading}
@@ -114,15 +117,15 @@ const ContactForm = () => {
                                 disabled={!!loading}
                                 onClick={handleSubmit}
                             >
-                                Gönder
+                                {formText.submitLabel}
                             </Button>
 
                             {(error && <Alert color="danger" className="mt-2">
                                 <i className="fa fa-exclamation-circle" aria-hidden="true"/>{error}
                             </Alert>) || (success && <Alert color="success" className="mt-2">
-                                <i className="fa fa-check" aria-hidden="true"/>Mesajınız için teşekkürler!
+                                <i className="fa fa-check" aria-hidden="true"/>{formText.successMessage}
                             </Alert>) || (loading && <Alert color="warning" className="mt-2">
-                                <i className="fa fa-spinner fa-spin" aria-hidden="true"/> Lütfen bekleyiniz.
+                                <i className="fa fa-spinner fa-spin" aria-hidden="true"/> {formText.loadingMessage}
                             </Alert>)}
                         </div>
                     </div>

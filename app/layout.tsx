@@ -2,33 +2,39 @@ import '../assets/style.scss'
 import Layout from '@/layout/Layout'
 import React from 'react'
 import { Poppins } from 'next/font/google'
+import { getSiteConfig } from '@/config/site-config'
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
   subsets: ['latin', 'latin-ext']
 })
 
+const site = getSiteConfig()
+
 export const metadata = {
-  title: 'UCBAD - Ulusal Çevre Bilimleri Araştırma Dergisi',
-  description: 'Ulusal Çevre Bilimleri Araştırma Dergisi (UCBAD), ISSN-2636-7483',
+  metadataBase: new URL(site.domain),
+  title: site.metadata.title,
+  description: site.metadata.description,
   openGraph: {
-    title: 'UCBAD - Ulusal Çevre Bilimleri Araştırma Dergisi',
-    description: 'Ulusal Çevre Bilimleri Araştırma Dergisi (UCBAD), ISSN-2636-7483',
-    url: 'https://ucbad.com/',
-    siteName: 'UCBAD',
-    locale: 'tr-TR',
+    title: site.metadata.title,
+    description: site.metadata.description,
+    url: site.domain,
+    siteName: site.brandName,
+    locale: site.locale,
     type: 'website'
   },
-  verification: {
-    yandex: 'c428f1aafb4a49a3'
-  }
+  ...(site.metadata.yandex ? {
+    verification: {
+      yandex: site.metadata.yandex
+    }
+  } : {})
 }
 
 export default function RootLayout({ children }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang='tr'>
+    <html lang={site.lang}>
     <head>
       <meta charSet='UTF-8' />
       <meta name='viewport' content='width=device-width, initial-scale=1.0' />

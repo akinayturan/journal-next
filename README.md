@@ -1,36 +1,92 @@
-# IJEPEM, UCBAD, JIEAS Next Js Project
+# Journal Next
+
+TR: Bu proje, `UCBAD`, `IJEPEM`, `JIEAS` ve benzeri DergiPark dergi sitelerini tek kod tabanından yönetmek ve Vercel üzerinde ayrı ayrı yayınlamak için hazırlanmıştır.
+
+EN: This project is designed to manage `UCBAD`, `IJEPEM`, `JIEAS`, and similar DergiPark journal websites from a single codebase and deploy them separately on Vercel.
+
+## Setup / Kurulum
 
 ```bash
-yarn install
-yarn run dev
-```
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-yarn run dev
+bun install
+cp .env.example .env.local
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+TR: Geliştirme için `.env.local` oluşturup site seçimini buradan yapın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+EN: Create `.env.local` for local development and select the target site there.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Site Selection / Site Secimi
 
-## Learn More
+```env
+NEXT_PUBLIC_API_ENDPOINT=https://api.iseser.com
+NEXT_PUBLIC_SITE_KEY=ucbad
+```
 
-To learn more about Next.js, take a look at the following resources:
+TR: `NEXT_PUBLIC_SITE_KEY` değeri ile hangi dergi sitesinin çalışacağını belirlersiniz.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+EN: `NEXT_PUBLIC_SITE_KEY` determines which journal site will run.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Supported values / Desteklenen degerler:
 
-## Deploy on Vercel
+- `ucbad`
+- `ijepem`
+- `jieas`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Vercel Deployment / Vercel Yayini
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+TR: Her dergi için Vercel üzerinde ayrı bir proje açıp aynı repo/kodu kullanabilirsiniz. Her Vercel projesinde sadece environment variable değerlerini değiştirmeniz yeterlidir.
+
+EN: You can create a separate Vercel project for each journal while using the same repository/codebase. The only required change per Vercel project is the environment variable configuration.
+
+Suggested environment variables for Vercel / Vercel icin onerilen environment variable degerleri:
+
+```env
+NEXT_PUBLIC_API_ENDPOINT=https://api.iseser.com
+NEXT_PUBLIC_SITE_KEY=ucbad
+```
+
+TR: Ornek olarak bir Vercel projesi `ucbad`, diğeri `ijepem` olacak şekilde ayarlanabilir. Bu sayede UCBAD, IJEPEM gibi DergiPark tabanli dergi siteleri tek projeden cogaltilabilir.
+
+EN: For example, one Vercel project can be configured with `ucbad` and another with `ijepem`. This allows DergiPark-based journal sites such as UCBAD and IJEPEM to be generated from the same project.
+
+## Shared Configuration / Ortak Yapilandirma
+
+TR: Tekrarlayan site içerikleri merkezi olarak `config/site-config.js` dosyasında tutulur.
+
+EN: Repeated site content is stored centrally in `config/site-config.js`.
+
+Managed from this file / Bu dosyadan yonetilen alanlar:
+
+- metadata
+- header top bar
+- navigation / navigasyon
+- homepage intro sections / ana sayfa tanitim alanlari
+- footer
+- contact page content / iletisim sayfasi icerikleri
+
+## Logo Source / Logo Kaynagi
+
+TR: Logo bilgisi de `config/site-config.js` içinden yönetilir. Logo yerel bir dosya yolu veya tam bir uzak bağlantı olabilir.
+
+EN: Logo settings are also managed from `config/site-config.js`. The logo can be either a local file path or a full remote URL.
+
+Example / Ornek:
+
+```js
+logo: {
+  type: 'local',
+  src: '/ucbad-logo.png',
+  width: 100,
+  alt: 'UCBAD'
+}
+```
+
+```js
+logo: {
+  type: 'remote',
+  src: 'https://example.com/logo.png',
+  width: 100,
+  alt: 'UCBAD'
+}
+```

@@ -2,9 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { getLogoSrc, getSiteConfig } from '@/config/site-config';
 
 function NavOne() {
     const [sticky, setSticky] = useState(false);
+    const site = getSiteConfig();
+    const logoSrc = getLogoSrc();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -66,11 +69,14 @@ function NavOne() {
                 <div className="container clearfix">
                     <div className="logo-box clearfix">
                         <Link href="/" className="navbar-brand">
-                            <img src="/logo_black_500x500.png" className="main-logo" width="100" alt="UCBAD" /> <h1>UCBAD</h1>
+                            <img src={logoSrc} className="main-logo" width={site.logo.width} alt={site.logo.alt} /> <h1>{site.brandName}</h1>
                         </Link>
                         <div className="header__social">
-                            <a href="https://dergipark.org.tr/tr/pub/ucbad/indexes"><i className="fas fa-book"></i></a>
-                            <a href="https://dergipark.org.tr/tr/pub/ucbad/page/12797"><i className="fas fa-history"></i></a>
+                            {site.headerSocialLinks.map((item) => (
+                                <a key={item.href} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}>
+                                    <i className={item.icon}></i>
+                                </a>
+                            ))}
                         </div>
                         <button className="menu-toggler">
                             <span className="fas fa-bars"></span>
@@ -78,21 +84,15 @@ function NavOne() {
                     </div>
                     <div className="main-navigation">
                         <ul className=" navigation-box">
-                            <li>
-                                <Link href="/">Anasayfa</Link>
-                            </li>
-                            <li>
-                                <a href="https://dergipark.org.tr/tr/pub/ucbad/archive">Ciltler</a>
-                            </li>
-                            <li>
-                                <a href="https://dergipark.org.tr/tr/pub/ucbad/board">Editör Kurulu</a>
-                            </li>
-                            <li>
-                                <a href="https://dergipark.org.tr/tr/pub/ucbad/aim-and-scope">Amaç ve Kapsam</a>
-                            </li>
-                            <li>
-                                <Link href="/contact/">İletişim</Link>
-                            </li>
+                            {site.navigation.map((item) => (
+                                <li key={item.label}>
+                                    {item.internal ? (
+                                        <Link href={item.href}>{item.label}</Link>
+                                    ) : (
+                                        <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+                                    )}
+                                </li>
+                            ))}
                         </ul>
                     </div>
                 </div>

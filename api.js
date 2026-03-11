@@ -1,10 +1,11 @@
 export default async (url, params) => {
     var task;
+    const endpoint = process.env.NEXT_PUBLIC_API_ENDPOINT || process.env.ENDPOINT || 'https://api.iseser.com';
 
     var newParams = params && {...params, headers: {'Accept': 'application/json', ...(params.headers || {})}};
 
     if (url.startsWith('/')) {
-        task = fetch(process.env.ENDPOINT + url, newParams);
+        task = fetch(endpoint + url, newParams);
     } else {
         task = fetch(url, newParams);
     }

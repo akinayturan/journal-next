@@ -1,18 +1,20 @@
 'use client'
 
 import React from "react";
+import { getSiteConfig } from "@/config/site-config";
 
 export default function Header() {
+    const site = getSiteConfig();
 
     return (
         <header className={`header-area `}>
             <div className="topbar-one">
                 <div className="container">
                     <div className="topbar-one__left">
-                        <a target="_blank" href="https://portal.issn.org/resource/issn/2636-7483">ISSN-2636-7483</a>
+                        <a target="_blank" rel="noreferrer" href={site.topBar.issnUrl}>{site.topBar.issnLabel}</a>
                     </div>
                     <div className="topbar-one__right">
-                        <a href="https://dergipark.org.tr/tr/journal/2662/submission/step/manuscript/new">Makale Gönder</a>
+                        <a target="_blank" rel="noreferrer" href={site.topBar.submissionUrl}>{site.topBar.submissionLabel}</a>
                     </div>
                 </div>
             </div>

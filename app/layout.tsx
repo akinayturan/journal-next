@@ -2,7 +2,7 @@ import '../assets/style.scss'
 import Layout from '@/layout/Layout'
 import React from 'react'
 import { Poppins } from 'next/font/google'
-import { getSiteConfig } from '@/config/site-config'
+import { getManifestPath, getSiteConfig, getSiteIcons } from '@/config/site-config'
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -11,6 +11,8 @@ const poppins = Poppins({
 
 const site = getSiteConfig()
 const logoUrl = site.logo.src
+const icons = getSiteIcons()
+const manifest = getManifestPath()
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Periodical',
@@ -54,10 +56,8 @@ export const metadata = {
     }
   },
   referrer: 'origin-when-cross-origin',
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico'
-  },
+  icons,
+  ...(manifest ? { manifest } : {}),
   openGraph: {
     title: site.metadata.title,
     description: site.metadata.description,
@@ -94,7 +94,6 @@ export default function RootLayout({ children }: {
       <meta charSet='UTF-8' />
       <meta name='viewport' content='width=device-width, initial-scale=1.0' />
       <meta httpEquiv='X-UA-Compatible' content='ie=edge' />
-      <link rel='icon' href='/favicon.ico' />
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

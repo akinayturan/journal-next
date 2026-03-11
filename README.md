@@ -90,3 +90,34 @@ logo: {
   alt: 'UCBAD'
 }
 ```
+
+## Asset Convention / Asset Adlandirma Kurali
+
+TR: Siteye özel logo ve favicon dosyaları tek bir isimlendirme kuralıyla tutulur. Onerilen düzen:
+
+EN: Site-specific logo and favicon files are stored with a single naming convention. Recommended pattern:
+
+```text
+public/logo-{siteKey}.{ext}
+public/favicon-{siteKey}.ico
+public/favicon-{siteKey}.png
+public/favicon-{siteKey}/...
+public/sitemap_document-{siteKey}.xml
+```
+
+Examples / Ornekler:
+
+```text
+public/logo-ucbad.png
+public/logo-ijepem.png
+public/logo-jieas.jpg
+public/favicon-ucbad.ico
+public/favicon-ijepem.ico
+public/favicon-jieas.ico
+public/sitemap_document-ucbad.xml
+public/sitemap_document-ijepem.xml
+```
+
+TR: `config/site-config.js` içinde her site icin sadece ilgili asset yolu tanimlanir; metadata ve head alanlari bunu otomatik kullanir.
+
+EN: In `config/site-config.js`, each site only defines its own asset paths; metadata and head fields use them automatically.

@@ -11,9 +11,19 @@ export const siteConfigs = {
     domain: 'https://ucbad.com',
     logo: {
       type: 'local',
-      src: '/ucbad-logo.png',
+      src: '/logo-ucbad.png',
       width: 100,
-      alt: 'UCBAD'
+      alt: 'UCBAD',
+      extension: 'png'
+    },
+    favicon: {
+      icon: '/favicon-ucbad.ico',
+      png: '/favicon-ucbad.png',
+      dir: '/favicon-ucbad',
+      hasSet: true
+    },
+    sitemaps: {
+      documents: '/sitemap_document-ucbad.xml'
     },
     seo: {
       publisher: 'Zeynep Cansu Ayturan',
@@ -155,9 +165,19 @@ export const siteConfigs = {
     domain: 'https://ijepem.com',
     logo: {
       type: 'local',
-      src: '/ijepem-logo.png',
+      src: '/logo-ijepem.png',
       width: 100,
-      alt: 'IJEPEM'
+      alt: 'IJEPEM',
+      extension: 'png'
+    },
+    favicon: {
+      icon: '/favicon-ijepem.ico',
+      png: '/favicon-ijepem.png',
+      dir: '/favicon-ijepem',
+      hasSet: true
+    },
+    sitemaps: {
+      documents: '/sitemap_document-ijepem.xml'
     },
     seo: {
       publisher: 'Yasin Akın Ayturan',
@@ -299,9 +319,17 @@ export const siteConfigs = {
     domain: 'https://jieas.com',
     logo: {
       type: 'local',
-      src: '/jieas-logo.jpg',
+      src: '/logo-jieas.jpg',
       width: 85,
-      alt: 'JIEAS'
+      alt: 'JIEAS',
+      extension: 'jpg'
+    },
+    favicon: {
+      icon: '/favicon-jieas.ico',
+      hasSet: false
+    },
+    sitemaps: {
+      documents: null
     },
     seo: {
       publisher: 'Şükrü Dursun',
@@ -451,4 +479,49 @@ export function getLogoSrc(siteKey) {
   }
 
   return site.logo.src;
+}
+
+export function getSiteIcons(siteKey) {
+  const site = getSiteConfig(siteKey);
+
+  if (!site.favicon) {
+    return {
+      icon: '/favicon.ico',
+      shortcut: '/favicon.ico'
+    };
+  }
+
+  const icons = {
+    icon: site.favicon.icon,
+    shortcut: site.favicon.icon
+  };
+
+  if (site.favicon.png) {
+    icons.apple = site.favicon.png;
+    icons.other = [
+      {
+        rel: 'icon',
+        url: site.favicon.png,
+        type: 'image/png'
+      }
+    ];
+  }
+
+  return icons;
+}
+
+export function getManifestPath(siteKey) {
+  const site = getSiteConfig(siteKey);
+
+  if (!site.favicon?.hasSet || !site.favicon?.dir) {
+    return null;
+  }
+
+  return `${site.favicon.dir}/manifest.json`;
+}
+
+export function getDocumentSitemapPath(siteKey) {
+  const site = getSiteConfig(siteKey);
+
+  return site.sitemaps?.documents || null;
 }

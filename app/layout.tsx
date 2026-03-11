@@ -10,18 +10,73 @@ const poppins = Poppins({
 })
 
 const site = getSiteConfig()
+const logoUrl = site.logo.src
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Periodical',
+  name: site.displayName,
+  alternateName: site.brandName,
+  url: site.domain,
+  inLanguage: site.locale,
+  issn: site.seo.issn,
+  publisher: {
+    '@type': 'Organization',
+    name: site.seo.publisher,
+    url: site.domain,
+    logo: logoUrl.startsWith('http') ? logoUrl : `${site.domain}${logoUrl}`
+  }
+}
 
 export const metadata = {
   metadataBase: new URL(site.domain),
+  applicationName: site.brandName,
   title: site.metadata.title,
   description: site.metadata.description,
+  keywords: site.seo.keywords,
+  authors: [
+    { name: site.seo.publisher }
+  ],
+  publisher: site.seo.publisher,
+  category: 'Science Journal',
+  classification: 'Academic Journal',
+  alternates: {
+    canonical: site.domain
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
+  referrer: 'origin-when-cross-origin',
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico'
+  },
   openGraph: {
     title: site.metadata.title,
     description: site.metadata.description,
     url: site.domain,
     siteName: site.brandName,
     locale: site.locale,
-    type: 'website'
+    type: 'website',
+    images: [
+      {
+        url: logoUrl,
+        alt: site.logo.alt
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.metadata.title,
+    description: site.metadata.description,
+    images: [logoUrl]
   },
   ...(site.metadata.yandex ? {
     verification: {
@@ -40,6 +95,10 @@ export default function RootLayout({ children }: {
       <meta name='viewport' content='width=device-width, initial-scale=1.0' />
       <meta httpEquiv='X-UA-Compatible' content='ie=edge' />
       <link rel='icon' href='/favicon.ico' />
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </head>
     <body className={poppins.className}>
     <div className="page-wrapper">

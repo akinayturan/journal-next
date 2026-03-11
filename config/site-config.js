@@ -15,6 +15,18 @@ export const siteConfigs = {
       width: 100,
       alt: 'UCBAD'
     },
+    seo: {
+      publisher: 'Zeynep Cansu Ayturan',
+      issn: '2636-7483',
+      keywords: [
+        'UCBAD',
+        'Ulusal Cevre Bilimleri Arastirma Dergisi',
+        'cevre bilimleri dergisi',
+        'akademik dergi',
+        'DergiPark',
+        'environmental sciences journal'
+      ]
+    },
     metadata: {
       title: 'UCBAD - Ulusal Çevre Bilimleri Araştırma Dergisi',
       description: 'Ulusal Çevre Bilimleri Araştırma Dergisi (UCBAD), ISSN-2636-7483',
@@ -147,6 +159,18 @@ export const siteConfigs = {
       width: 100,
       alt: 'IJEPEM'
     },
+    seo: {
+      publisher: 'Yasin Akın Ayturan',
+      issn: '2618-6128',
+      keywords: [
+        'IJEPEM',
+        'International Journal of Environmental Pollution and Environmental Modelling',
+        'environmental modelling journal',
+        'environmental pollution journal',
+        'academic journal',
+        'DergiPark'
+      ]
+    },
     metadata: {
       title: 'IJEPEM - International Journal of Environmental Pollution and Environmental Modelling',
       description: 'International Journal of Environmental Pollution and Environmental Modelling (IJEPEM), Int. j. environ. pollut. environ. model., ISSN-2618-6128',
@@ -203,7 +227,7 @@ export const siteConfigs = {
     footer: {
       stats: [
         { label: 'Start', value: '2018' },
-        { label: 'Period', value: 'Biannually' },
+        { label: 'Period', value: 'Continuous' },
         { label: 'Abbreviated key-title', value: 'Int. j. environ. pollut. environ. model.' }
       ],
       primaryButton: {
@@ -278,6 +302,17 @@ export const siteConfigs = {
       src: '/jieas-logo.jpg',
       width: 85,
       alt: 'JIEAS'
+    },
+    seo: {
+      publisher: 'Şükrü Dursun',
+      issn: '2636-7661',
+      keywords: [
+        'JIEAS',
+        'Journal of International Environmental Application and Science',
+        'environmental science journal',
+        'academic journal',
+        'DergiPark'
+      ]
     },
     metadata: {
       title: 'JIEAS - Journal of International Environmental Application and Science',

@@ -62,6 +62,9 @@ export const siteConfigs = {
     labels: {
       home: 'Anasayfa'
     },
+    notFound: {
+      message: 'Üzgünüz, bir hata oluştu, istenen sayfa bulunamadı!'
+    },
     home: {
       titleUrl: 'https://dergipark.org.tr/tr/pub/ucbad',
       introText: [
@@ -216,6 +219,9 @@ export const siteConfigs = {
     labels: {
       home: 'Home'
     },
+    notFound: {
+      message: 'Sorry, an error has occured, requested page not found!'
+    },
     home: {
       titleUrl: 'https://dergipark.org.tr/en/pub/ijepem',
       introText: [
@@ -364,6 +370,9 @@ export const siteConfigs = {
     ],
     labels: {
       home: 'Home'
+    },
+    notFound: {
+      message: 'Sorry, an error has occured, requested page not found!'
     },
     home: {
       titleUrl: 'https://dergipark.org.tr/en/pub/jieas',

@@ -1,8 +1,11 @@
 import React from "react";
 import {PageHeader} from "@/layout/Breadcrumb";
 import NavOne from "@/components/NavOne";
+import { getSiteConfig } from "@/config/site-config";
 
 export default function NotFoundPage() {
+    const site = getSiteConfig();
+
     return <>
         <NavOne/>
         <PageHeader title={"404"}/>
@@ -10,11 +13,10 @@ export default function NotFoundPage() {
             <div className='row service-wrap my-5'>
                 <div className='col my-5'>
                     <p className='my-5'>
-                        Üzgünüz, bir hata oluştu, istenen sayfa bulunamadı!
+                        {site.notFound.message}
                     </p>
                 </div>
             </div>
         </div>
     </>
 }
-

@@ -1,4 +1,4 @@
-export default async (url, params) => {
+const apiRequest = async (url, params) => {
     var task;
     const endpoint = process.env.NEXT_PUBLIC_API_ENDPOINT || process.env.ENDPOINT || 'https://api.iseser.com';
 
@@ -30,3 +30,5 @@ export default async (url, params) => {
             throw new Error(error.message);
     }
 };
+
+export default apiRequest;
